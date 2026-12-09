@@ -1,1 +1,388 @@
-{"moments":[{"clutch_size":2,"event":"SYNTHETIC PLACEHOLDER","id":"syn-01","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.13,"y":0.3},{"position_source":"synthetic","t_ms":1500,"victim":"OPPONENT 2","x":0.24,"y":0.52}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":1500,"round":7,"series_id":null},{"clutch_size":2,"event":"SYNTHETIC PLACEHOLDER","id":"syn-02","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.87,"y":0.3},{"position_source":"synthetic","t_ms":1100,"victim":"OPPONENT 2","x":0.76,"y":0.48}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":1100,"round":11,"series_id":null},{"clutch_size":2,"event":"SYNTHETIC PLACEHOLDER","id":"syn-03","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":1900,"victim":"OPPONENT 2","x":0.13,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":1900,"round":4,"series_id":null},{"clutch_size":2,"event":"SYNTHETIC PLACEHOLDER","id":"syn-04","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.68,"y":0.72},{"position_source":"synthetic","t_ms":1300,"victim":"OPPONENT 2","x":0.87,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":1300,"round":19,"series_id":null},{"clutch_size":3,"event":"SYNTHETIC PLACEHOLDER","id":"syn-05","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.13,"y":0.3},{"position_source":"synthetic","t_ms":1200,"victim":"OPPONENT 2","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":2600,"victim":"OPPONENT 3","x":0.87,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":2600,"round":9,"series_id":null},{"clutch_size":3,"event":"SYNTHETIC PLACEHOLDER","id":"syn-06","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.24,"y":0.52},{"position_source":"synthetic","t_ms":900,"victim":"OPPONENT 2","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":2100,"victim":"OPPONENT 3","x":0.76,"y":0.48}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":2100,"round":14,"series_id":null},{"clutch_size":3,"event":"SYNTHETIC PLACEHOLDER","id":"syn-07","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.87,"y":0.3},{"position_source":"synthetic","t_ms":1600,"victim":"OPPONENT 2","x":0.68,"y":0.72},{"position_source":"synthetic","t_ms":2900,"victim":"OPPONENT 3","x":0.13,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":2900,"round":6,"series_id":null},{"clutch_size":3,"event":"SYNTHETIC PLACEHOLDER","id":"syn-08","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":1000,"victim":"OPPONENT 2","x":0.13,"y":0.3},{"position_source":"synthetic","t_ms":2400,"victim":"OPPONENT 3","x":0.87,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":2400,"round":21,"series_id":null},{"clutch_size":4,"event":"SYNTHETIC PLACEHOLDER","id":"syn-09","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.13,"y":0.3},{"position_source":"synthetic","t_ms":1100,"victim":"OPPONENT 2","x":0.24,"y":0.52},{"position_source":"synthetic","t_ms":2300,"victim":"OPPONENT 3","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":3600,"victim":"OPPONENT 4","x":0.87,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":3600,"round":12,"series_id":null},{"clutch_size":4,"event":"SYNTHETIC PLACEHOLDER","id":"syn-10","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.76,"y":0.48},{"position_source":"synthetic","t_ms":800,"victim":"OPPONENT 2","x":0.87,"y":0.3},{"position_source":"synthetic","t_ms":1900,"victim":"OPPONENT 3","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":3200,"victim":"OPPONENT 4","x":0.13,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":3200,"round":17,"series_id":null},{"clutch_size":4,"event":"SYNTHETIC PLACEHOLDER","id":"syn-11","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.68,"y":0.72},{"position_source":"synthetic","t_ms":1400,"victim":"OPPONENT 2","x":0.5,"y":0.44},{"position_source":"synthetic","t_ms":2700,"victim":"OPPONENT 3","x":0.24,"y":0.52},{"position_source":"synthetic","t_ms":4100,"victim":"OPPONENT 4","x":0.87,"y":0.3}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":4100,"round":3,"series_id":null},{"clutch_size":4,"event":"SYNTHETIC PLACEHOLDER","id":"syn-12","kills":[{"position_source":"synthetic","t_ms":0,"victim":"OPPONENT 1","x":0.13,"y":0.3},{"position_source":"synthetic","t_ms":1000,"victim":"OPPONENT 2","x":0.87,"y":0.3},{"position_source":"synthetic","t_ms":1800,"victim":"OPPONENT 3","x":0.68,"y":0.72},{"position_source":"synthetic","t_ms":3000,"victim":"OPPONENT 4","x":0.5,"y":0.44}],"map":"Neon Yard (synthetic)","player":"C9 PRO","pro_total_ms":3000,"round":23,"series_id":null}],"source":"PLACEHOLDER — synthetic moments for the Week 1 prototype. Positions and timings are invented for playtesting only. Replace with tools/extract_moments.py output (real GRID data) after approval; see tools/extract_README.md.","synthetic":true}
+{
+  "synthetic": false,
+  "source": "GRID STL hackathon data (aggregates only)",
+  "moments": [
+    {
+      "id": "c9-2819676-b0614051-7d8f-49ff-8953-12e7c3e1a5d1-r35",
+      "series_id": "2819676",
+      "event": "VCT Americas - Stage 2 2025",
+      "map": "bind",
+      "round": 35,
+      "player": "neT",
+      "clutch_size": 4,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "tuyz",
+          "x": 9549.6,
+          "y": 3347.82056,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 2971,
+          "victim": "adverso",
+          "x": 10368.6543,
+          "y": 228.791,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 4059,
+          "victim": "Heat",
+          "x": 9751.51855,
+          "y": -5791.96631,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 64331,
+          "victim": "Urango",
+          "x": 11056.3721,
+          "y": 1231.33789,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 64331
+    },
+    {
+      "id": "c9-2972893-37f8ecb0-3a5e-481e-8a62-28776ed02e9e-r1",
+      "series_id": "2972893",
+      "event": "Game Changers NA - Split 2 2026",
+      "map": "lotus",
+      "round": 1,
+      "player": "yunie",
+      "clutch_size": 4,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "fate",
+          "x": 5702.50049,
+          "y": -42.4158821,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 19571,
+          "victim": "bunnybee",
+          "x": 7299.78613,
+          "y": 5437.01318,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 76643,
+          "victim": "calsushi",
+          "x": 6910.75146,
+          "y": 522.360229,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 77015,
+          "victim": "ruincrest",
+          "x": 6937.85352,
+          "y": 818.609253,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 77015
+    },
+    {
+      "id": "c9-2775953-47f8d2db-a64b-4698-b865-c7b790591149-r44",
+      "series_id": "2775953",
+      "event": "VCT Americas - Stage 1 2025",
+      "map": "pearl",
+      "round": 44,
+      "player": "v1c",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "s0m",
+          "x": 1524.06909,
+          "y": -2646.75488,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 1967,
+          "victim": "FNS",
+          "x": 2162.604,
+          "y": 2218.00732,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 3997,
+          "victim": "Ethan",
+          "x": 1469.09375,
+          "y": -2776.37183,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 3997
+    },
+    {
+      "id": "c9-2748754-eaa69e6f-120e-4ae2-8b3d-ff6505901d09-r27",
+      "series_id": "2748754",
+      "event": "VCT Americas - Kickoff 2025",
+      "map": "abyss",
+      "round": 27,
+      "player": "OXY",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "cortezia",
+          "x": -42.0741348,
+          "y": -2221.98633,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 3219,
+          "victim": "xenom",
+          "x": -3391.5498,
+          "y": -973.976379,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 5984,
+          "victim": "nzr",
+          "x": -5932.99561,
+          "y": -1086.33862,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 5984
+    },
+    {
+      "id": "c9-2843062-e18041ca-9d6a-46cf-a064-ffeafc3c0e32-r47",
+      "series_id": "2843062",
+      "event": "VCT Americas - Stage 2 2025",
+      "map": "lotus",
+      "round": 47,
+      "player": "Xeppaa",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "Zellsis",
+          "x": 5723.65967,
+          "y": 5945.09424,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 22512,
+          "victim": "bang",
+          "x": 7874.56152,
+          "y": 5992.00684,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 26977,
+          "victim": "johnqt",
+          "x": 9471.7666,
+          "y": 4377.97461,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 26977
+    },
+    {
+      "id": "c9-2972877-8082a49e-1871-4325-a7b4-55519b599520-r11",
+      "series_id": "2972877",
+      "event": "Game Changers NA - Split 2 2026",
+      "map": "lotus",
+      "round": 11,
+      "player": "sarie",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "silly girl",
+          "x": 4686.67236,
+          "y": 281.765717,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 410,
+          "victim": "gerald",
+          "x": 5660.4,
+          "y": 3732.46948,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 1839,
+          "victim": "Vexnss",
+          "x": 8706.42773,
+          "y": -1413.50281,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 1839
+    },
+    {
+      "id": "c9-2775953-8eea6ab2-3dc4-4fe1-9f01-028b0b8589bd-r12",
+      "series_id": "2775953",
+      "event": "VCT Americas - Stage 1 2025",
+      "map": "lotus",
+      "round": 12,
+      "player": "OXY",
+      "clutch_size": 2,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "FNS",
+          "x": 9339.74805,
+          "y": 3182.58105,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 318,
+          "victim": "s0m",
+          "x": 9602.44238,
+          "y": 3338.97314,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 318
+    },
+    {
+      "id": "c9-2843066-2d3d6648-b247-41a9-bcad-97c3f2d43f18-r46",
+      "series_id": "2843066",
+      "event": "VCT Americas - Stage 2 2025",
+      "map": "icebox",
+      "round": 46,
+      "player": "neT",
+      "clutch_size": 2,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "eeiu",
+          "x": -7937.31396,
+          "y": -2021.24011,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 817,
+          "victim": "Cryo",
+          "x": -7503.18604,
+          "y": -2786.51929,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 817
+    },
+    {
+      "id": "c9-2748746-67293f23-ec04-4774-a105-9fcb6afdca81-r46",
+      "series_id": "2748746",
+      "event": "VCT Americas - Kickoff 2025",
+      "map": "lotus",
+      "round": 46,
+      "player": "Xeppaa",
+      "clutch_size": 2,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "Verno",
+          "x": 6927.4,
+          "y": -366.312683,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 1004,
+          "victim": "FNS",
+          "x": 3025.73584,
+          "y": -244.627289,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 1004
+    },
+    {
+      "id": "c9-2775964-fa35f815-092e-4631-bb06-dff91f2217a0-r31",
+      "series_id": "2775964",
+      "event": "VCT Americas - Stage 1 2025",
+      "map": "ascent",
+      "round": 31,
+      "player": "v1c",
+      "clutch_size": 2,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "tex",
+          "x": -2208.74561,
+          "y": -3971.44653,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 1077,
+          "victim": "Demon1",
+          "x": 3139.31055,
+          "y": -2290.47656,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 1077
+    },
+    {
+      "id": "c9-2972877-8082a49e-1871-4325-a7b4-55519b599520-r21",
+      "series_id": "2972877",
+      "event": "Game Changers NA - Split 2 2026",
+      "map": "lotus",
+      "round": 21,
+      "player": "yunie",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "ashley",
+          "x": 5719.69482,
+          "y": -4066.00659,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 15552,
+          "victim": "silly girl",
+          "x": 6454.92285,
+          "y": -4838.37695,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 20536,
+          "victim": "SHIN3Y",
+          "x": 5028.67139,
+          "y": -3932.35327,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 20536
+    },
+    {
+      "id": "c9-2972904-c3eb79f3-cb06-46a7-a95f-1f03d31431c8-r1",
+      "series_id": "2972904",
+      "event": "Game Changers NA - Split 2 2026",
+      "map": "lotus",
+      "round": 1,
+      "player": "gia",
+      "clutch_size": 3,
+      "kills": [
+        {
+          "t_ms": 0,
+          "victim": "Kestrel",
+          "x": 5808.53467,
+          "y": -370.372742,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 449,
+          "victim": "LunaFox",
+          "x": 6890.81592,
+          "y": 4332.3457,
+          "position_source": "full-state"
+        },
+        {
+          "t_ms": 39340,
+          "victim": "Elab0rate",
+          "x": 9827.56543,
+          "y": 201.244293,
+          "position_source": "full-state"
+        }
+      ],
+      "pro_total_ms": 39340
+    }
+  ]
+}

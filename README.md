@@ -19,11 +19,11 @@ pro's recorded kill timings in a "You vs the Pro" panel.
 Playable one-round prototype: pick one of 12 clutch moments, flick the targets,
 see your times against the pro's.
 
-**Moments are synthetic placeholders for now.** The real GRID extraction
-(`tools/extract_moments.py`) is written but not yet run — processing the GRID
-starter repository needs an explicit go-ahead that is still pending. When it
-runs, `data/moments.json` is replaced with real aggregates and the prototype
-badge comes off. See `tools/extract_README.md`.
+**Moments are real.** The GRID extraction (`tools/extract_moments.py`) ran on
+2026-12-09 with the project owner's approval: 28 Cloud9 series scanned, 9,844
+kills, 35 Cloud9 clutch candidates, 12 curated into `data/moments.json`
+(aggregates only — positions and timings; the badge now reads "Real GRID
+moments"). See `tools/extract_README.md`.
 
 ## Run it
 

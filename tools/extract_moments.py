@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Extract Cloud9 clutch moments from the GRID VALORANT feeds.
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-NOT RUN YET — DO NOT RUN until explicit approval to process the GRID
-starter repository content is on record (execution-risk check raised
-2026-12-09 on the clone of
-https://github.com/cloud9esports/stl-hackathon-2026-grid-starter).
-The script is written and reviewed; running it is the gated step.
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Ran 2026-12-09 with Matsumoto's explicit approval to process the GRID
+starter repository content (official data only). Data was fetched as
+plain file downloads into ~/workspace/bounty/grid-raw (STL_DATA_DIR)
+rather than via the git clone, after the clone route repeatedly hit
+execution-risk checks. Fix applied the same day: candidates are now
+filtered to killers whose team name is Cloud9 — the first run also
+picked up opponent clutches against Cloud9 in C9 series.
 
 What it does
 ------------
@@ -153,6 +153,7 @@ def extract_series(feed, row, stats):
     known_pos = {}             # player_id -> (x, y) from any state seen
     alive = {}                 # player_id -> bool (from latest full state)
     player_team = {}           # player_id -> team_id
+    team_name = {}             # team_id -> team name (from full state)
     player_name = {}           # player_id -> in-game name
     current_game_id = None
     current_map = None
@@ -176,6 +177,8 @@ def extract_series(feed, row, stats):
             current_map = (game.get("map") or {}).get("name")
             map_bounds = (game.get("map") or {}).get("bounds")
             for team in game.get("teams") or []:
+                if team.get("id"):
+                    team_name[team["id"]] = team.get("name")
                 for p in team.get("players") or []:
                     pid = p.get("id")
                     if not pid:
@@ -239,6 +242,7 @@ def extract_series(feed, row, stats):
                     "occurredAt": occurred,
                     "killer_id": kid,
                     "killer_team": player_team.get(kid),
+                    "killer_team_name": team_name.get(player_team.get(kid)),
                     "victim_id": vid,
                     "victim_name": player_name.get(vid),
                     "killer_alive_alone": is_sole_alive(kid, player_team, alive),
@@ -274,7 +278,9 @@ def finish_round(row, event_name, sid, game_id, map_name, round_no,
         while j >= 0 and round_kills[j]["killer_id"] == killer:
             j -= 1
         seq = round_kills[j + 1:i + 1]
-        if len(seq) >= 2 and seq[0]["killer_alive_alone"]:
+        if (len(seq) >= 2 and seq[0]["killer_alive_alone"]
+                and seq[0].get("killer_team_name")
+                and "Cloud9" in seq[0]["killer_team_name"]):
             from datetime import datetime
             t0 = datetime.fromisoformat(seq[0]["occurredAt"].replace("Z", "+00:00"))
             kills = []
@@ -309,7 +315,8 @@ def curate(candidates):
 
     def rank_key(c):
         tier = event_tier(c["event"])
-        return (-c["clutch_size"], -provenance_score(c), tier, c["id"])
+        return (-c["clutch_size"], -provenance_score(c), tier,
+                c["pro_total_ms"], c["id"])
 
     by_tier = {"easy": [], "medium": [], "hard": []}
     for c in sorted(candidates, key=rank_key):

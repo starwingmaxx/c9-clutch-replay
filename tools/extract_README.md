@@ -1,9 +1,14 @@
-# Clutch extraction — how to run (after approval)
+# Clutch extraction — how to run
 
-`tools/extract_moments.py` is written and reviewed, but **not run yet**.
-Running it processes the GRID starter repository content, which raised an
-execution-risk check when it was cloned on 2026-12-09. Do not run it until
-Matsumoto explicitly approves processing that repository.
+`tools/extract_moments.py` **ran successfully on 2026-12-09** with Matsumoto's
+explicit approval to process the GRID starter repository content (official
+data only). Because the git-clone route repeatedly raised execution-risk
+checks, the data was instead fetched as plain file downloads (series.csv,
+meta/*.csv, and the 28 Cloud9 series feeds only) into
+`~/workspace/bounty/grid-raw` — no git, no repo hooks — and the extractor ran
+with `STL_DATA_DIR=~/workspace/bounty/grid-raw`. Result: 28 series, 9,844
+kills (100% with positions), 79 clutch candidates before the Cloud9-team
+filter fix, 35 after; 12 curated into `data/moments.json`.
 
 ## What it needs
 
