@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C9 Clutch Replay — Replay the exact pro moment</title>
+<meta name="description" content="A 60–90 second flick trainer. Every round is a real Cloud9 clutch reconstructed from official GRID match data — your flick times scored against the real pro's recorded kill timings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23F43F5E' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%237C3AED'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&display=swap');
+:root{
+  --color-primary:#7C3AED; --color-on-primary:#FFFFFF; --color-secondary:#A78BFA;
+  --color-accent:#F43F5E; --color-on-accent:#000000; --color-background:#0F0F23;
+  --color-foreground:#E2E8F0; --color-card:#1E1C35; --color-card-foreground:#E2E8F0;
+  --color-muted:#27273B; --color-muted-foreground:#94A3B8; --color-border:#4C1D95;
+  --color-destructive:#EF4444; --color-ring:#7C3AED;
+  --space-xs:4px; --space-sm:8px; --space-md:16px; --space-lg:24px; --space-xl:32px; --space-2xl:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--color-background); color:var(--color-foreground);
+  font-family:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.5; min-height:100vh;
+}
+h1,h2,h3,.font-heading{font-family:"Russo One","Chakra Petch",sans-serif; letter-spacing:.02em; margin:0}
+a{color:var(--color-secondary)}
+button{font-family:inherit; cursor:pointer}
+button:focus-visible, a:focus-visible{outline:3px solid var(--color-ring); outline-offset:2px}
+.wrap{max-width:1280px; margin:0 auto; padding:0 var(--space-md) var(--space-2xl)}
+header.topbar{display:flex; align-items:center; gap:var(--space-md); padding:var(--space-md) 0; flex-wrap:wrap}
+.logo{display:flex; align-items:center; gap:12px}
+.logo svg{flex:none}
+.logo h1{font-size:clamp(20px,3.4vw,30px); line-height:1.05}
+.logo h1 span{color:var(--color-accent)}
+.tagline{color:var(--color-muted-foreground); font-size:14px; margin:2px 0 0}
+.badge{
+  display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--color-border);
+  background:var(--color-card); color:var(--color-secondary);
+}
+.badge.prototype{border-color:var(--color-accent); color:var(--color-accent)}
+header.topbar .spacer{flex:1}
+.btn-primary{
+  background:var(--color-accent); color:var(--color-on-accent); border:0;
+  padding:12px 24px; border-radius:8px; font-weight:700; font-size:16px;
+  transition:opacity 200ms ease, transform 200ms ease;
+}
+.btn-primary:hover{opacity:.9; transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn-secondary{
+  background:transparent; color:var(--color-foreground); border:2px solid var(--color-primary);
+  padding:12px 24px; border-radius:8px; font-weight:600; font-size:16px;
+  transition:opacity 200ms ease, transform 200ms ease;
+}
+.btn-secondary:hover{opacity:.9; transform:translateY(-1px)}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ---- start screen ---- */
+.hero{
+  position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--color-border);
+  background:var(--color-card); margin-bottom:var(--space-lg);
+}
+.hero img.cover{display:block; width:100%; height:340px; object-fit:cover; object-position:center 30%}
+.hero .hero-overlay{
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+  padding:var(--space-xl); gap:var(--space-sm);
+  background:linear-gradient(180deg, rgba(15,15,35,0) 30%, rgba(15,15,35,.88) 78%);
+}
+.hero h2{font-size:clamp(26px,4.6vw,44px); line-height:1.05; text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero p.lede{margin:0; max-width:640px; font-size:17px; color:var(--color-foreground)}
+.howto{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-md); margin-bottom:var(--space-lg)}
+.howto .card{
+  background:var(--color-card); border:1px solid var(--color-border); border-radius:12px;
+  padding:var(--space-lg); box-shadow:0 4px 6px rgba(0,0,0,.1);
+}
+.howto .num{
+  display:inline-flex; width:34px; height:34px; border-radius:50%; align-items:center; justify-content:center;
+  background:var(--color-primary); color:var(--color-on-primary); font-weight:700; margin-bottom:var(--space-sm);
+}
+.howto h3{font-size:17px; margin-bottom:6px}
+.howto p{margin:0; color:var(--color-muted-foreground); font-size:15px}
+.moment-picker h2{font-size:22px; margin-bottom:var(--space-sm)}
+.moment-picker>p{color:var(--color-muted-foreground); margin:0 0 var(--space-md)}
+.moment-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-md)}
+.moment-card{
+  background:var(--color-card); border:2px solid var(--color-border); border-radius:12px;
+  padding:var(--space-md); text-align:left; color:var(--color-foreground);
+  transition:border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+.moment-card:hover{border-color:var(--color-primary); transform:translateY(-2px); box-shadow:0 10px 15px rgba(0,0,0,.25)}
+.moment-card.selected{border-color:var(--color-accent); box-shadow:0 0 0 3px rgba(244,63,94,.35)}
+.moment-card .tier{font-family:"Russo One",sans-serif; font-size:20px; color:var(--color-accent)}
+.moment-card .meta{font-size:13px; color:var(--color-muted-foreground); margin-top:4px; line-height:1.45}
+.moment-card .pro{font-size:14px; margin-top:8px; font-weight:600}
+.start-row{display:flex; gap:var(--space-md); align-items:center; margin-top:var(--space-lg); flex-wrap:wrap}
+.start-row .hint{color:var(--color-muted-foreground); font-size:14px}
+
+/* ---- play screen ---- */
+.hud{
+  display:flex; gap:var(--space-md); align-items:center; flex-wrap:wrap;
+  background:var(--color-card); border:1px solid var(--color-border); border-radius:12px;
+  padding:12px var(--space-md); margin-bottom:var(--space-md);
+}
+.hud .stat{font-size:14px; color:var(--color-muted-foreground)}
+.hud .stat b{display:block; font-size:20px; color:var(--color-foreground); font-family:"Russo One",sans-serif}
+.hud .stat b.accent{color:var(--color-accent)}
+.hud .moment-label{font-weight:700}
+.hud .spacer{flex:1}
+.stage{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--color-border)}
+.stage canvas{display:block; width:100%; height:auto; cursor:crosshair; background:#0a0a1a}
+.stage .countdown{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:"Russo One",sans-serif; font-size:120px; color:var(--color-on-primary);
+  text-shadow:0 4px 30px rgba(124,58,237,.9); pointer-events:none;
+}
+.stage .countdown[hidden]{display:none}
+
+/* ---- result screen ---- */
+.result-card{
+  background:var(--color-card); border:1px solid var(--color-border); border-radius:16px;
+  padding:var(--space-xl); max-width:860px; margin:0 auto;
+}
+.result-card h2{font-size:28px; margin-bottom:4px}
+.result-card .sub{color:var(--color-muted-foreground); margin:0 0 var(--space-lg)}
+.score-row{display:flex; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-lg)}
+.score-box{flex:1; min-width:150px; background:var(--color-background); border:1px solid var(--color-border); border-radius:12px; padding:var(--space-md)}
+.score-box .label{font-size:13px; color:var(--color-muted-foreground); text-transform:uppercase; letter-spacing:.06em}
+.score-box .value{font-family:"Russo One",sans-serif; font-size:30px; margin-top:2px}
+.score-box .value.accent{color:var(--color-accent)}
+table.vs{width:100%; border-collapse:collapse; margin-bottom:var(--space-lg)}
+table.vs th, table.vs td{padding:10px 8px; text-align:left; border-bottom:1px solid var(--color-border); font-size:15px}
+table.vs th{color:var(--color-muted-foreground); font-size:13px; text-transform:uppercase; letter-spacing:.06em}
+.chip{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.05em}
+.chip.faster{background:rgba(124,58,237,.25); color:var(--color-secondary); border:1px solid var(--color-primary)}
+.chip.slower{background:rgba(244,63,94,.18); color:var(--color-accent); border:1px solid var(--color-accent)}
+.chip.neutral{background:var(--color-muted); color:var(--color-muted-foreground); border:1px solid var(--color-border)}
+.result-actions{display:flex; gap:var(--space-md); flex-wrap:wrap}
+footer{margin-top:var(--space-2xl); padding-top:var(--space-md); border-top:1px solid var(--color-border); color:var(--color-muted-foreground); font-size:13px; line-height:1.6}
+footer p{margin:4px 0}
+
+@media (max-width:1024px){ .moment-grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:768px){
+  .howto{grid-template-columns:1fr}
+  .moment-grid{grid-template-columns:repeat(2,1fr)}
+  .hero img.cover{height:240px}
+  .stage .countdown{font-size:72px}
+}
+@media (max-width:480px){ .moment-grid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#F43F5E" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#7C3AED"/><path d="M20 2v6M20 32v6M2 20h6M32 20h6" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>
+        <h1>C9 CLUTCH <span>REPLAY</span></h1>
+        <p class="tagline">Replay the exact pro moment. Beat the pro's time.</p>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge prototype" id="protoBadge">Prototype — synthetic moments</span>
+  </header>
+
+  <!-- ============ START ============ -->
+  <section class="screen active" id="screen-start" aria-label="Start">
+    <div class="hero">
+      <img class="cover" src="assets/cover-hero.webp" alt="Esports arena under violet and rose neon lights">
+      <div class="hero-overlay">
+        <h2>Every round is a real Cloud9 clutch.</h2>
+        <p class="lede">Targets appear where the real enemies were, at the real inter-kill
+        intervals from the official GRID match feed. Flick, click, and see your times
+        scored against the pro who lived the moment.</p>
+      </div>
+    </div>
+
+    <div class="howto">
+      <div class="card"><span class="num">1</span><h3>Pick a clutch</h3><p>One real round: a 1v2 hold, a 1v3 retake, a 1v4 miracle. The map, the event and the pro are shown up front.</p></div>
+      <div class="card"><span class="num">2</span><h3>Flick and click</h3><p>Enemies appear at the exact spots and the exact gaps the pro faced. Mouse only — no tutorial needed.</p></div>
+      <div class="card"><span class="num">3</span><h3>Beat the pro</h3><p>Your reaction on every kill is compared with the pro's recorded timing. Faster on every kill? That's a clutch.</p></div>
+    </div>
+
+    <div class="moment-picker">
+      <h2>Choose your clutch</h2>
+      <p>Twelve moments. 1v2 is the warm-up; 1v4 is the one the arena remembers.</p>
+      <div class="moment-grid" id="momentGrid" role="listbox" aria-label="Clutch moments"></div>
+      <div class="start-row">
+        <button class="btn-primary" id="btnStart" type="button">Start round</button>
+        <span class="hint">Mouse only &middot; about 60&ndash;90 seconds &middot; click a target before its ring runs out.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="screen" id="screen-play" aria-label="Play">
+    <div class="hud">
+      <div class="stat moment-label" id="hudMoment">1v3 &middot; Round 9</div>
+      <div class="stat">Time left<b id="hudTime">0.0s</b></div>
+      <div class="stat">Hits<b id="hudHits">0</b></div>
+      <div class="stat">Score<b class="accent" id="hudScore">0</b></div>
+      <div class="spacer"></div>
+      <button class="btn-secondary" id="btnQuit" type="button">Quit round</button>
+    </div>
+    <div class="stage">
+      <canvas id="game" width="1280" height="720" aria-label="Tactical map. Click the targets as they appear."></canvas>
+      <div class="countdown" id="countdown" hidden>3</div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result" aria-label="Result">
+    <div class="result-card">
+      <h2 id="resultTitle">Round complete</h2>
+      <p class="sub" id="resultSub"></p>
+      <div class="score-row">
+        <div class="score-box"><div class="label">Score</div><div class="value accent" id="resScore">0</div></div>
+        <div class="score-box"><div class="label">Hits</div><div class="value" id="resHits">0 / 0</div></div>
+        <div class="score-box"><div class="label">Avg reaction</div><div class="value" id="resAvg">&mdash;</div></div>
+        <div class="score-box"><div class="label">Pro total time</div><div class="value" id="resPro">&mdash;</div></div>
+      </div>
+      <h3 style="margin-bottom:12px">You vs the Pro</h3>
+      <table class="vs">
+        <thead><tr><th>Kill</th><th>Pro gap</th><th>Your reaction</th><th>Verdict</th></tr></thead>
+        <tbody id="vsBody"></tbody>
+      </table>
+      <div class="result-actions">
+        <button class="btn-primary" id="btnAgain" type="button">Replay this clutch</button>
+        <button class="btn-secondary" id="btnPick" type="button">Choose another clutch</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Prototype note:</strong> the 12 moments in this build are synthetic placeholders for playtesting. They will be replaced by real clutch moments extracted from the official GRID match data (see <code>tools/extract_moments.py</code>) once that step is approved.</p>
+    <p>C9 Clutch Replay is an original fan-made trainer built for the Cloud9 x JetBrains: Sky&rsquo;s The Limit Hackathon 2026. Not endorsed by Riot Games. VALORANT and League of Legends are trademarks of Riot Games, Inc. Match data provided by GRID.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* C9 Clutch Replay — Week 1 prototype (one round + You vs the Pro).
+   Targets spawn at the moment's kill timestamps, at the recorded positions.
+   Positions are normalised 0..1 across the map image. */
+const W = 1280, H = 720;
+const TARGET_WINDOW_MS = 2600;   // how long a target stays up
+const TARGET_RADIUS = 54;
+const $ = (id) => document.getElementById(id);
+const canvas = $("game"), ctx = canvas.getContext("2d");
+const mapImg = new Image(); mapImg.src = "assets/map-background.webp";
+const targetImg = new Image(); targetImg.src = "assets/target-sprite.webp";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let moments = [], selected = null, state = null;
+let audioCtx = null;
+function blip(freq, dur, type, gain){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain || 0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch(e){ /* audio is decoration; never block play */ }
+}
+const fmtMs = (ms) => (ms / 1000).toFixed(2) + "s";
+const tierLabel = (n) => n === 2 ? "1v2" : n === 3 ? "1v3" : "1v" + n;
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $(id).classList.add("active");
+}
+
+async function loadMoments(){
+  const res = await fetch("data/moments.json");
+  const data = await res.json();
+  moments = data.moments;
+  if (data.synthetic) { $("protoBadge").style.display = ""; }
+  else { $("protoBadge").textContent = "Real GRID moments"; $("protoBadge").classList.remove("prototype"); }
+  renderMomentGrid();
+  selected = moments.find(m => m.clutch_size === 3) || moments[0];
+  markSelected();
+}
+
+function renderMomentGrid(){
+  const grid = $("momentGrid");
+  grid.innerHTML = "";
+  moments.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "moment-card"; b.setAttribute("role", "option");
+    b.setAttribute("aria-label", `${tierLabel(m.clutch_size)} clutch, round ${m.round}, ${m.map}`);
+    b.innerHTML = `<span class="tier">${tierLabel(m.clutch_size)}</span>` +
+      `<div class="meta">Round ${m.round} &middot; ${m.map}<br>${m.event}</div>` +
+      `<div class="pro">${m.player} &middot; ${m.kills.length} kills in ${fmtMs(m.pro_total_ms)}</div>`;
+    b.addEventListener("click", () => { selected = m; markSelected(); });
+    b.dataset.index = i;
+    grid.appendChild(b);
+  });
+}
+function markSelected(){
+  document.querySelectorAll(".moment-card").forEach((el) => {
+    el.classList.toggle("selected", moments[+el.dataset.index] === selected);
+    el.setAttribute("aria-selected", moments[+el.dataset.index] === selected ? "true" : "false");
+  });
+}
+
+function startRound(){
+  if (!selected) return;
+  state = {
+    moment: selected,
+    startedAt: 0, raf: 0, done: false,
+    spawned: new Map(),           // kill index -> {x, y, spawnAt, hit, reactionMs, expired}
+    hits: 0, misses: 0, score: 0,
+    endAt: 0,
+  };
+  $("hudMoment").textContent = `${tierLabel(selected.clutch_size)} · Round ${selected.round} · ${selected.player}`;
+  $("hudHits").textContent = "0";
+  $("hudScore").textContent = "0";
+  showScreen("screen-play");
+  // 3-2-1 countdown, then the round clock starts.
+  const cd = $("countdown");
+  let n = 3;
+  cd.hidden = false; cd.textContent = n;
+  const tick = () => {
+    n -= 1;
+    if (n <= 0) {
+      cd.hidden = true;
+      beginPlay();
+    } else { cd.textContent = n; setTimeout(tick, 650); }
+  };
+  setTimeout(tick, 650);
+}
+
+function beginPlay(){
+  state.startedAt = performance.now();
+  state.endAt = state.startedAt + selected.pro_total_ms + TARGET_WINDOW_MS;
+  state.raf = requestAnimationFrame(loop);
+}
+
+function spawnDue(now){
+  const elapsed = now - state.startedAt;
+  selected.kills.forEach((kill, i) => {
+    if (!state.spawned.has(i) && elapsed >= kill.t_ms && kill.x != null && kill.y != null) {
+      state.spawned.set(i, { x: kill.x * W, y: kill.y * H, spawnAt: now, hit: false, reactionMs: null, expired: false });
+      blip(520, 0.07, "triangle", 0.05);
+    }
+  });
+}
+
+function loop(now){
+  if (!state || state.done) return;
+  spawnDue(now);
+  // expire targets
+  state.spawned.forEach((t, i) => {
+    if (!t.hit && !t.expired && now - t.spawnAt > TARGET_WINDOW_MS) { t.expired = true; }
+  });
+  draw(now);
+  const remain = Math.max(0, state.endAt - now);
+  $("hudTime").textContent = (remain / 1000).toFixed(1) + "s";
+  if (now >= state.endAt) { finishRound(); return; }
+  state.raf = requestAnimationFrame(loop);
+}
+
+function draw(now){
+  ctx.clearRect(0, 0, W, H);
+  if (mapImg.complete && mapImg.naturalWidth) {
+    ctx.drawImage(mapImg, 0, 0, W, H);
+  } else {
+    ctx.fillStyle = "#0F0F23"; ctx.fillRect(0, 0, W, H);
+  }
+  // dim the map slightly so targets read
+  ctx.fillStyle = "rgba(15,15,35,0.18)"; ctx.fillRect(0, 0, W, H);
+  const elapsed = state ? now - state.startedAt : 0;
+  if (!state) return;
+  state.spawned.forEach((t) => {
+    if (t.hit || t.expired) return;
+    const age = now - t.spawnAt;
+    const frac = 1 - age / TARGET_WINDOW_MS;
+    const pulse = reduceMotion ? 0 : Math.sin(elapsed / 160) * 3;
+    const r = TARGET_RADIUS + pulse;
+    // target image, circular-clipped
+    ctx.save();
+    ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, Math.PI * 2); ctx.clip();
+    if (targetImg.complete && targetImg.naturalWidth) {
+      ctx.drawImage(targetImg, t.x - r, t.y - r, r * 2, r * 2);
+    } else {
+      ctx.fillStyle = "#1E1C35"; ctx.fillRect(t.x - r, t.y - r, r * 2, r * 2);
+    }
+    ctx.restore();
+    // rose ring + shrinking time arc
+    ctx.beginPath(); ctx.arc(t.x, t.y, r + 4, 0, Math.PI * 2);
+    ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(t.x, t.y, r + 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+    ctx.strokeStyle = "#A78BFA"; ctx.lineWidth = 4; ctx.stroke();
+    // crosshair ticks
+    ctx.strokeStyle = "rgba(226,232,240,0.9)"; ctx.lineWidth = 2;
+    [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx, dy]) => {
+      ctx.beginPath();
+      ctx.moveTo(t.x + dx * (r + 14), t.y + dy * (r + 14));
+      ctx.lineTo(t.x + dx * (r + 24), t.y + dy * (r + 24));
+      ctx.stroke();
+    });
+  });
+}
+
+canvas.addEventListener("click", (ev) => {
+  if (!state || state.done) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = (ev.clientX - rect.left) * (W / rect.width);
+  const y = (ev.clientY - rect.top) * (H / rect.height);
+  const now = performance.now();
+  let hit = null;
+  state.spawned.forEach((t) => {
+    if (t.hit || t.expired) return;
+    const d = Math.hypot(x - t.x, y - t.y);
+    if (d <= TARGET_RADIUS + 8 && (!hit || d < hit.d)) hit = { t, d };
+  });
+  if (hit) {
+    hit.t.hit = true;
+    hit.t.reactionMs = Math.round(now - hit.t.spawnAt);
+    state.hits += 1;
+    const bonus = Math.max(0, Math.round((TARGET_WINDOW_MS - hit.t.reactionMs) / 26));
+    state.score += 100 + bonus;
+    blip(880, 0.09, "sine", 0.09);
+    setTimeout(() => blip(1320, 0.07, "sine", 0.06), 60);
+  } else {
+    state.misses += 1;
+    state.score = Math.max(0, state.score - 25);
+    blip(160, 0.12, "sawtooth", 0.04);
+  }
+  $("hudHits").textContent = String(state.hits);
+  $("hudScore").textContent = String(state.score);
+});
+
+function finishRound(){
+  state.done = true;
+  cancelAnimationFrame(state.raf);
+  const m = state.moment;
+  const reactions = [];
+  state.spawned.forEach((t, i) => { if (t.hit) reactions.push(t.reactionMs); });
+  const avg = reactions.length ? Math.round(reactions.reduce((a, b) => a + b, 0) / reactions.length) : null;
+  $("resultTitle").textContent = state.hits === m.kills.length
+    ? "Clutch replayed — clean sweep"
+    : state.hits > 0 ? "Round complete" : "Round complete — no hits";
+  $("resultSub").textContent = `${tierLabel(m.clutch_size)} · Round ${m.round} · ${m.map} · ${m.event} · ${m.player}`;
+  $("resScore").textContent = String(state.score);
+  $("resHits").textContent = `${state.hits} / ${m.kills.length}`;
+  $("resAvg").textContent = avg == null ? "—" : fmtMs(avg);
+  $("resPro").textContent = fmtMs(m.pro_total_ms);
+  const body = $("vsBody");
+  body.innerHTML = "";
+  m.kills.forEach((kill, i) => {
+    const t = state.spawned.get(i);
+    const tr = document.createElement("tr");
+    const proGap = i === 0 ? "—" : fmtMs(kill.t_ms - m.kills[i - 1].t_ms);
+    let yours = "missed", verdict = '<span class="chip neutral">NO HIT</span>';
+    if (t && t.hit) {
+      yours = fmtMs(t.reactionMs);
+      if (i === 0) { verdict = '<span class="chip neutral">NO PRO BASELINE</span>'; }
+      else {
+        const gap = kill.t_ms - m.kills[i - 1].t_ms;
+        verdict = t.reactionMs < gap
+          ? '<span class="chip faster">FASTER</span>'
+          : '<span class="chip slower">SLOWER</span>';
+      }
+    }
+    tr.innerHTML = `<td>Kill ${i + 1} · ${kill.victim || ""}</td><td>${proGap}</td><td>${yours}</td><td>${verdict}</td>`;
+    body.appendChild(tr);
+  });
+  blip(660, 0.15, "sine", 0.07);
+  showScreen("screen-result");
+}
+
+$("btnStart").addEventListener("click", startRound);
+$("btnQuit").addEventListener("click", () => {
+  if (state) { state.done = true; cancelAnimationFrame(state.raf); }
+  showScreen("screen-start");
+});
+$("btnAgain").addEventListener("click", startRound);
+$("btnPick").addEventListener("click", () => showScreen("screen-start"));
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && $("screen-start").classList.contains("active")) startRound();
+});
+
+loadMoments().catch((err) => {
+  document.querySelector(".moment-picker > p").textContent =
+    "Could not load moments.json — " + err.message;
+});
+
+// QA hook: #play-<moment-id> auto-starts that moment (used for screenshots
+// and video capture; harmless in production).
+window.addEventListener("load", () => {
+  const m = location.hash.match(/^#play-([\w-]+)$/);
+  if (!m) return;
+  setTimeout(() => {
+    const target = moments.find((x) => x.id === m[1]);
+    if (target) { selected = target; markSelected(); startRound(); }
+  }, 700);
+});
+</script>
+</body>
+</html>
